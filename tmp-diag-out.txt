@@ -1,0 +1,121 @@
+﻿
+Running 1 test using 1 worker
+
+
+node.exe : (node:22292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:22292) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [chromium] › tests\e2e\tmp-diagnostic.spec.ts:40:1 › diagnose note_3 flow
+[chromium] › tests\e2e\tmp-diagnostic.spec.ts:40:1 › diagnose note_3 flow
+PAGE-CONSOLE: [.WebGL-0x69d400623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+
+PAGE-CONSOLE: [.WebGL-0x69d400623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+
+PAGE-CONSOLE: [.WebGL-0x69d400623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+
+DIAG-RESULT {
+  "boat": {
+    "x": 557.6549742708003,
+    "y": 292.68395126948604
+  },
+  "target": {
+    "x": 100,
+    "y": 100
+  },
+  "moving": true,
+  "dock": {
+    "x": 640,
+    "y": 360
+  },
+  "dist": 106.35860886186646,
+  "zoneKey": "shallow",
+  "previousZone": "shallow",
+  "currentZone": "shallow",
+  "notes": [],
+  "lsKeys": [
+    "lantern_fishing_save_v1"
+  ],
+  "lsV1": "{\"version\":1,\"timestamp\":1795895857926,\"economy\":{\"money\":100,\"cargo\":[],\"totalWeight\":0,\"maxCargoCapacity\":20,\"upgrades\":{\"hull\":0,\"engine\":0,\"lantern\":0,\"net\":0},\"unlockedZones\":[\"SHALLOW\"]},\"quests\":{\"activeQuests\":[{\"id\":\"deliver_fish_1795895856918_wm2exw\",\"templateId\":\"deliver_fish\",\"title\":\"Заказ на рыбу\",\"description\":\"Старик на причале просит принести 5 Мелкая рыба\",\"progress\":0,\"target\":5,\"completed\":false,\"claimed\":false,\"rewards\":{\"money\":100,\"reputation\":10},\"requirements\":{\"fishType\":\"small_fish\",\"amount\":5}}],\"completedQuests\":[],\"reputation\":0,\"availableQuests\":[\"deliver_fish\",\"find_lost_item\",\"catch_rare\"]},\"boatPosition\":{\"x\":512,\"y\":650},\"currentPhase\":\"village\",\"foundNotes\":[],\"stats\":{\"totalFishCaught\":0,\"totalMoneyEarned\":0,\"totalTrips\":0,\"deaths\":0,\"perfectCatches\":0}}",
+  "lsOld": null,
+  "spots": [
+    {
+      "x": 612.1305065252487,
+      "y": 213.85312400096655,
+      "zone": "shallow",
+      "d": 149
+    },
+    {
+      "x": 852.0819341250063,
+      "y": 178.23298802038232,
+      "zone": "shallow",
+      "d": 279
+    },
+    {
+      "x": 504.6042669014487,
+      "y": 533.6169937705674,
+      "zone": "shallow",
+      "d": 220
+    },
+    {
+      "x": 504.24687129812435,
+      "y": 429.3531019377873,
+      "zone": "shallow",
+      "d": 152
+    },
+    {
+      "x": 496.8874243933735,
+      "y": 298.3305577683639,
+      "zone": "shallow",
+      "d": 156
+    },
+    {
+      "x": 836.21241005051,
+      "y": 647.933170335967,
+      "zone": "deep",
+      "d": 348
+    },
+    {
+      "x": 254.76426154527473,
+      "y": 206.43522857514054,
+      "zone": "deep",
+      "d": 415
+    },
+    {
+      "x": 229.16430150740177,
+      "y": 639.3897141498243,
+      "zone": "deep",
+      "d": 497
+    },
+    {
+      "x": 971.4885951001597,
+      "y": 303.78598195880323,
+      "zone": "deep",
+      "d": 336
+    },
+    {
+      "x": 1005.3493863799179,
+      "y": 519.9451232687906,
+      "zone": "deep",
+      "d": 399
+    },
+    {
+      "x": 58.13526748189065,
+      "y": 552.1108641373869,
+      "zone": "fog",
+      "d": 613
+    },
+    {
+      "x": 1227.9869054613205,
+      "y": 531.0328860012745,
+      "zone": "fog",
+      "d": 612
+    }
+  ]
+}
+
+  1 passed (21.2s)

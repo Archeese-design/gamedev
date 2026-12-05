@@ -1,0 +1,7 @@
+/.claude
+/debug-screenshot.png
+/dev-server.log
+/MEMORY.md
+/node_modules
+/playwright-report
+/playwright.config.ts

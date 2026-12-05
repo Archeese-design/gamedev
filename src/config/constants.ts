@@ -1,0 +1,521 @@
+/** Константы игры: длительность фонаря, зоны, цены улучшений и т.д. */
+
+export const LANTERN_CONFIG = {
+  /** Базовая длительность фонаря в секундах (3-5 минут) */
+  BASE_DURATION_MIN: 180,
+  BASE_DURATION_MAX: 300,
+  /** Время предупреждения перед погашением (секунды) */
+  WARNING_TIME: 30,
+  /** Критическое время — начинается мерцание (секунды) */
+  CRITICAL_TIME: 10,
+} as const;
+
+export const ZONES = {
+  SHALLOW: {
+    id: 'shallow',
+    name: 'Мелководье',
+    description: 'Стартовая зона рядом с деревней. Спокойная вода, мелкая рыба.',
+    unlockCost: 0,
+    minDistanceFromDock: 0,
+    maxDistanceFromDock: 300,
+    fishTypes: ['small_fish', 'crab', 'shrimp'],
+    dangerLevel: 0,
+    fogDensity: 0,
+  },
+  DEEP: {
+    id: 'deep',
+    name: 'Большая вода',
+    description: 'Открывается после улучшения лодки. Крупная рыба, но далеко от причала.',
+    unlockCost: 500,
+    minDistanceFromDock: 300,
+    maxDistanceFromDock: 800,
+    fishTypes: ['medium_fish', 'large_fish', 'squid', 'octopus'],
+    dangerLevel: 1,
+    fogDensity: 0.3,
+  },
+  FOG: {
+    id: 'fog',
+    name: 'Туман',
+    description: 'Самая дальняя зона. Плотный туман, древние твари и ценнейший улов.',
+    unlockCost: 2000,
+    minDistanceFromDock: 800,
+    maxDistanceFromDock: 1500,
+    fishTypes: ['ancient_fish', 'abyssal_fish', 'tentacle', 'relic'],
+    dangerLevel: 2,
+    fogDensity: 0.7,
+  },
+} as const;
+
+export type ZoneId = keyof typeof ZONES;
+export type ZoneConfig = (typeof ZONES)[ZoneId];
+
+export const BOAT_UPGRADES = {
+  hull: {
+    id: 'hull',
+    name: 'Корпус',
+    description: 'Увеличивает прочность и грузоподъёмность',
+    levels: [
+      { level: 1, cost: 100, maxHealth: 100, cargoCapacity: 20, maxZone: 'shallow' },
+      { level: 2, cost: 300, maxHealth: 150, cargoCapacity: 30, maxZone: 'deep' },
+      { level: 3, cost: 800, maxHealth: 250, cargoCapacity: 50, maxZone: 'fog' },
+    ],
+  },
+  engine: {
+    id: 'engine',
+    name: 'Двигатель',
+    description: 'Увеличивает скорость и маневренность',
+    levels: [
+      { level: 1, cost: 150, speed: 120, turnRate: 3.0 },
+      { level: 2, cost: 400, speed: 180, turnRate: 4.0 },
+      { level: 3, cost: 1000, speed: 250, turnRate: 5.0 },
+    ],
+  },
+  lantern: {
+    id: 'lantern',
+    name: 'Фонарь',
+    description: 'Увеличивает время горения и радиус света',
+    levels: [
+      { level: 1, cost: 200, durationBonus: 0, radius: 200, flickerReduction: 0 },
+      { level: 2, cost: 500, durationBonus: 60, radius: 280, flickerReduction: 0.3 },
+      { level: 3, cost: 1200, durationBonus: 180, radius: 350, flickerReduction: 0.6 },
+    ],
+  },
+  net: {
+    id: 'net',
+    name: 'Сеть',
+    description: 'Облегчает вываживание крупной рыбы',
+    levels: [
+      { level: 1, cost: 100, zoneBonus: 0.1, speedReduction: 0.1 },
+      { level: 2, cost: 300, zoneBonus: 0.2, speedReduction: 0.2 },
+      { level: 3, cost: 700, zoneBonus: 0.35, speedReduction: 0.35 },
+    ],
+  },
+} as const;
+
+export type BoatUpgradeId = keyof typeof BOAT_UPGRADES;
+
+export const FISH_TYPES = {
+  small_fish: {
+    id: 'small_fish',
+    name: 'Мелкая рыба',
+    description: 'Обычная кормовая рыба',
+    weight: 1,
+    basePrice: 10,
+    difficulty: 0.2,
+    zone: ['shallow'],
+    icon: '🐟',
+  },
+  crab: {
+    id: 'crab',
+    name: 'Краб',
+    description: 'Бокоплав, ползающий по дну',
+    weight: 2,
+    basePrice: 25,
+    difficulty: 0.3,
+    zone: ['shallow'],
+    icon: '🦀',
+  },
+  shrimp: {
+    id: 'shrimp',
+    name: 'Креветка',
+    description: 'Мелкий ракообразный',
+    weight: 0.5,
+    basePrice: 15,
+    difficulty: 0.15,
+    zone: ['shallow'],
+    icon: '🦐',
+  },
+  medium_fish: {
+    id: 'medium_fish',
+    name: 'Средняя рыба',
+    description: 'Хороший улов для продажи',
+    weight: 5,
+    basePrice: 60,
+    difficulty: 0.5,
+    zone: ['deep'],
+    icon: '🐟',
+  },
+  large_fish: {
+    id: 'large_fish',
+    name: 'Крупная рыба',
+    description: 'Требует усилий при вываживании',
+    weight: 15,
+    basePrice: 150,
+    difficulty: 0.7,
+    zone: ['deep'],
+    icon: '🐟',
+  },
+  squid: {
+    id: 'squid',
+    name: 'Кальмар',
+    description: 'Ловкий хищник глубин',
+    weight: 8,
+    basePrice: 100,
+    difficulty: 0.6,
+    zone: ['deep'],
+    icon: '🦑',
+  },
+  octopus: {
+    id: 'octopus',
+    name: 'Осьминог',
+    description: 'Умный и сильный противник',
+    weight: 12,
+    basePrice: 200,
+    difficulty: 0.75,
+    zone: ['deep'],
+    icon: '🐙',
+  },
+  ancient_fish: {
+    id: 'ancient_fish',
+    name: 'Древняя рыба',
+    description: 'Реликтовый вид из глубин',
+    weight: 25,
+    basePrice: 500,
+    difficulty: 0.85,
+    zone: ['fog'],
+    icon: '🐟',
+  },
+  abyssal_fish: {
+    id: 'abyssal_fish',
+    name: 'Бездонная рыба',
+    description: 'Светящаяся в темноте тварь',
+    weight: 30,
+    basePrice: 800,
+    difficulty: 0.9,
+    zone: ['fog'],
+    icon: '🐟',
+  },
+  tentacle: {
+    id: 'tentacle',
+    name: 'Щупальце',
+    description: 'Оторванное щупальце чего-то огромного',
+    weight: 20,
+    basePrice: 600,
+    difficulty: 0.8,
+    zone: ['fog'],
+    icon: '🦑',
+  },
+  relic: {
+    id: 'relic',
+    name: 'Реликвия',
+    description: 'Древний артефакт с дна',
+    weight: 5,
+    basePrice: 1000,
+    difficulty: 0.5,
+    zone: ['fog'],
+    icon: '🏺',
+  },
+} as const;
+
+export type FishTypeId = keyof typeof FISH_TYPES;
+export type FishConfig = (typeof FISH_TYPES)[FishTypeId];
+
+export const QUESTS = {
+  deliver_fish: {
+    id: 'deliver_fish',
+    type: 'deliver' as const,
+    title: 'Заказ на рыбу',
+    description: 'Старик на причале просит принести {amount} {fishName}',
+    rewards: { money: 100, reputation: 10 },
+    requirements: { fishType: 'small_fish', amount: 5 },
+  },
+  find_lost_item: {
+    id: 'find_lost_item',
+    type: 'find' as const,
+    title: 'Потерянный медальон',
+    description: 'Дочь рибака потеряла медальон в море. Найди его в зоне {zone}',
+    rewards: { money: 200, reputation: 20, item: 'locket' },
+    requirements: { zone: 'shallow', itemId: 'locket' },
+  },
+  catch_rare: {
+    id: 'catch_rare',
+    type: 'catch' as const,
+    title: 'Редкий улов',
+    description: 'Музей платит за экземпляр {fishName}',
+    rewards: { money: 500, reputation: 30 },
+    requirements: { fishType: 'ancient_fish', amount: 1 },
+  },
+} as const;
+
+export type QuestId = keyof typeof QUESTS;
+
+export const NOTES = {
+  note_1: {
+    id: 'note_1',
+    title: 'Записка на причале',
+    text: '"Свет фонаря — твоя единственная защита. Не задерживайся вдали от причала."',
+    foundInZone: 'shallow',
+    order: 1,
+  },
+  note_2: {
+    id: 'note_2',
+    title: 'Потёртая записка в бутылке',
+    text: '"Они приходят, когда гаснет свет. Не смотри им в глаза. Плыви домой."',
+    foundInZone: 'shallow',
+    order: 2,
+  },
+  note_3: {
+    id: 'note_3',
+    title: 'Дневник рыбака',
+    text: '"Болезнь прогрессирует. Днём сплю, ночью выхожу в море. Только так могу прокормить семью."',
+    foundInZone: 'deep',
+    order: 3,
+  },
+  note_4: {
+    id: 'note_4',
+    title: 'Записка на чужой лодке',
+    text: '"Туман скрывает больше, чем воду. Старый маяк на другом острове всё ещё горит..."',
+    foundInZone: 'deep',
+    order: 4,
+  },
+  note_5: {
+    id: 'note_5',
+    title: 'Последняя запись',
+    text: '"Если найдёшь это — знай: переход возможен. Но лодка должна быть готова. Свет должен держаться до самого конца."',
+    foundInZone: 'fog',
+    order: 5,
+  },
+} as const;
+
+export type NoteId = keyof typeof NOTES;
+
+export const GAME_CONFIG = {
+  canvasWidth: 1024,
+  canvasHeight: 768,
+  dockPosition: { x: 512, y: 700 },
+  boatStartPosition: { x: 512, y: 650 },
+  worldBounds: { x: 0, y: 0, width: 2048, height: 2048 },
+  saveKey: 'lantern_fishing_save_v1',
+  autoSaveInterval: 30000,
+} as const;
+
+/** Flat upgrade config for UI display (derived from BOAT_UPGRADES) */
+export const UPGRADE_CONFIG = {
+  // Boat upgrades
+  hull_1: {
+    id: 'hull_1',
+    name: 'Корпус I',
+    description: 'Базовый усиленный корпус. Увеличивает прочность и грузоподъёмность.',
+    cost: 100,
+    level: 1,
+    type: 'boat' as const,
+    effect: { hull: 100, capacity: 20, maxZone: 'shallow' },
+  },
+  hull_2: {
+    id: 'hull_2',
+    name: 'Корпус II',
+    description: 'Усиленный корпус с двойным бортом. Доступ к глубоководью.',
+    cost: 300,
+    level: 2,
+    type: 'boat' as const,
+    effect: { hull: 150, capacity: 30, maxZone: 'deep' },
+  },
+  hull_3: {
+    id: 'hull_3',
+    name: 'Корпус III',
+    description: 'Тяжёлый океанский корпус. Пробивает туман до другого острова.',
+    cost: 800,
+    level: 3,
+    type: 'boat' as const,
+    effect: { hull: 250, capacity: 50, maxZone: 'fog' },
+  },
+  engine_1: {
+    id: 'engine_1',
+    name: 'Двигатель I',
+    description: 'Надёжный мотор. Увеличивает скорость и маневренность.',
+    cost: 150,
+    level: 1,
+    type: 'boat' as const,
+    effect: { speed: 120, turnRate: 3.0 },
+  },
+  engine_2: {
+    id: 'engine_2',
+    name: 'Двигатель II',
+    description: 'Усиленный мотор с лучшим охлаждением.',
+    cost: 400,
+    level: 2,
+    type: 'boat' as const,
+    effect: { speed: 180, turnRate: 4.0 },
+  },
+  engine_3: {
+    id: 'engine_3',
+    name: 'Двигатель III',
+    description: 'Высокомощный дизель. Максимальная скорость для прорыва.',
+    cost: 1000,
+    level: 3,
+    type: 'boat' as const,
+    effect: { speed: 250, turnRate: 5.0 },
+  },
+  lantern_1: {
+    id: 'lantern_1',
+    name: 'Фонарь I',
+    description: 'Стандартный масляный фонарь. Базовый радиус света.',
+    cost: 200,
+    level: 1,
+    type: 'boat' as const,
+    effect: { lanternDurationBonus: 0, radius: 200, flickerReduction: 0 },
+  },
+  lantern_2: {
+    id: 'lantern_2',
+    name: 'Фонарь II',
+    description: 'Улучшенный фонарь с вентиляцией. +1 мин горения, меньше мерцания.',
+    cost: 500,
+    level: 2,
+    type: 'boat' as const,
+    effect: { lanternDurationBonus: 60000, radius: 280, flickerReduction: 0.3 },
+  },
+  lantern_3: {
+    id: 'lantern_3',
+    name: 'Фонарь III',
+    description: 'Магический фонарь старого храмовника. +3 мин, стабильный свет в тумане.',
+    cost: 1200,
+    level: 3,
+    type: 'boat' as const,
+    effect: { lanternDurationBonus: 180000, radius: 350, flickerReduction: 0.6 },
+  },
+  net_1: {
+    id: 'net_1',
+    name: 'Сеть I',
+    description: 'Укреплённая сеть. Чуть больше зона вываживания.',
+    cost: 100,
+    level: 1,
+    type: 'tackle' as const,
+    effect: { zoneSizeBonus: 0.1, pointerSpeedReduction: 0.1 },
+  },
+  net_2: {
+    id: 'net_2',
+    name: 'Сеть II',
+    description: 'Сеть с плавучими поплавками. Легче держишь крупную рыбу.',
+    cost: 300,
+    level: 2,
+    type: 'tackle' as const,
+    effect: { zoneSizeBonus: 0.2, pointerSpeedReduction: 0.2 },
+  },
+  net_3: {
+    id: 'net_3',
+    name: 'Сеть III',
+    description: 'Древняя сеть из китовых костей. Рядкие виды попадаются чаще.',
+    cost: 700,
+    level: 3,
+    type: 'tackle' as const,
+    effect: { zoneSizeBonus: 0.35, pointerSpeedReduction: 0.35, rareFishChanceBonus: 0.15 },
+  },
+} as const;
+
+export type UpgradeConfigId = keyof typeof UPGRADE_CONFIG;
+
+/** Flat fish config for UI display (derived from FISH_TYPES) */
+export const FISH_CONFIG = {
+  small_fish: {
+    id: 'small_fish',
+    name: 'Мелкая рыба',
+    description: 'Обычная кормовая рыба',
+    weight: 1,
+    basePrice: 10,
+    difficulty: 0.2,
+    zone: ['shallow'],
+    icon: '🐟',
+  },
+  crab: {
+    id: 'crab',
+    name: 'Краб',
+    description: 'Бокоплав, ползающий по дну',
+    weight: 2,
+    basePrice: 25,
+    difficulty: 0.3,
+    zone: ['shallow'],
+    icon: '🦀',
+  },
+  shrimp: {
+    id: 'shrimp',
+    name: 'Креветка',
+    description: 'Мелкий ракообразный',
+    weight: 0.5,
+    basePrice: 15,
+    difficulty: 0.15,
+    zone: ['shallow'],
+    icon: '🦐',
+  },
+  medium_fish: {
+    id: 'medium_fish',
+    name: 'Средняя рыба',
+    description: 'Хороший улов для продажи',
+    weight: 5,
+    basePrice: 60,
+    difficulty: 0.5,
+    zone: ['deep'],
+    icon: '🐟',
+  },
+  large_fish: {
+    id: 'large_fish',
+    name: 'Крупная рыба',
+    description: 'Требует усилий при вываживании',
+    weight: 15,
+    basePrice: 150,
+    difficulty: 0.7,
+    zone: ['deep'],
+    icon: '🐟',
+  },
+  squid: {
+    id: 'squid',
+    name: 'Кальмар',
+    description: 'Ловкий хищник глубин',
+    weight: 8,
+    basePrice: 100,
+    difficulty: 0.6,
+    zone: ['deep'],
+    icon: '🦑',
+  },
+  octopus: {
+    id: 'octopus',
+    name: 'Осьминог',
+    description: 'Умный и сильный противник',
+    weight: 12,
+    basePrice: 200,
+    difficulty: 0.75,
+    zone: ['deep'],
+    icon: '🐙',
+  },
+  ancient_fish: {
+    id: 'ancient_fish',
+    name: 'Древняя рыба',
+    description: 'Реликтовый вид из глубин',
+    weight: 25,
+    basePrice: 500,
+    difficulty: 0.85,
+    zone: ['fog'],
+    icon: '🐟',
+  },
+  abyssal_fish: {
+    id: 'abyssal_fish',
+    name: 'Бездонная рыба',
+    description: 'Светящаяся в темноте тварь',
+    weight: 30,
+    basePrice: 800,
+    difficulty: 0.9,
+    zone: ['fog'],
+    icon: '🐟',
+  },
+  tentacle: {
+    id: 'tentacle',
+    name: 'Щупальце',
+    description: 'Оторванное щупальце чего-то огромного',
+    weight: 20,
+    basePrice: 600,
+    difficulty: 0.8,
+    zone: ['fog'],
+    icon: '🦑',
+  },
+  relic: {
+    id: 'relic',
+    name: 'Реликвия',
+    description: 'Древний артефакт с дна',
+    weight: 5,
+    basePrice: 1000,
+    difficulty: 0.5,
+    zone: ['fog'],
+    icon: '🏺',
+  },
+} as const;
+
+export type FishConfigId = keyof typeof FISH_CONFIG;
