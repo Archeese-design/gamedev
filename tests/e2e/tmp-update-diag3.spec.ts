@@ -46,6 +46,7 @@ test('diagnose real update via sys.sceneUpdate', async ({ page }) => {
   await startNewNight(page);
 
   const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('canvas not found');
   await page.mouse.click(box.x + 100, box.y + 100);
 
   await page.evaluate(() => {

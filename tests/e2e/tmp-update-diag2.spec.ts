@@ -47,6 +47,7 @@ test('diagnose update loop internals', async ({ page }) => {
 
   // click deep target to start movement
   const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('canvas not found');
   await page.mouse.click(box.x + 100, box.y + 100);
 
   await page.evaluate(() => {
